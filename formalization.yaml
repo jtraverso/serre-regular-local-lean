@@ -40,3 +40,12 @@ automation:
       models: ["GPT-6 (OpenAI Codex)"]
       framework: "Codex"
       tool_setup: "Extracted the proof dependencies and prepared the modern Lean port, note, and Palomar configuration."
+
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Matched the statement to the Lean endpoint, reviewed the manuscript
+    for scope and fidelity, built Challenge and Solution with Lean 4.35.0,
+    and inspected the Solution's axiom dependencies.
