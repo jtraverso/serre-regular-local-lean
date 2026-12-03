@@ -1,7 +1,6 @@
 module
 
-public import E11Paper1.RegularLocalParameter
-public import E11Paper1.StrictNormalCrossings
+public import Mathlib
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 
@@ -16,6 +15,32 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxRecDepth 6000
 set_option maxHeartbeats 900000
+
+private theorem maximalIdeal_quotient_eq_map {A : Type*} [CommRing A] [IsLocalRing A]
+    (I : Ideal A) [Nontrivial (A ⧸ I)] [IsLocalRing (A ⧸ I)] :
+    maximalIdeal (A ⧸ I) = (maximalIdeal A).map (Ideal.Quotient.mk I) := by
+  have hI : I ≤ maximalIdeal A := le_maximalIdeal (Ideal.Quotient.nontrivial_iff.mp ‹_›)
+  haveI : ((maximalIdeal A).map (Ideal.Quotient.mk I)).IsMaximal :=
+    Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective (by rwa [Ideal.mk_ker])
+  exact (IsLocalRing.eq_maximalIdeal this).symm
+
+/-- A finite generating family of size `spanFinrank` for a finitely generated ideal. -/
+private theorem exists_fin_span_eq_spanFinrank {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG) :
+    ∃ z : Fin I.spanFinrank → R, Ideal.span (Set.range z) = I := by
+  obtain ⟨s, hcard, hspan⟩ := Submodule.FG.exists_span_set_encard_eq_spanFinrank hI
+  have hfin : s.Finite := Set.finite_of_encard_eq_coe hcard
+  letI := hfin.fintype
+  have hc : Fintype.card s = I.spanFinrank :=
+    ENat.natCast_inj.mp ((Set.coe_fintypeCard (s := s)).trans hcard)
+  let e := Fintype.equivFinOfCardEq hc
+  refine ⟨fun j => (e.symm j : R), ?_⟩
+  have hr : Set.range (fun j => (e.symm j : R)) = s := by
+    ext x
+    simp only [Set.mem_range]
+    constructor
+    · rintro ⟨j, rfl⟩; exact (e.symm j).2
+    · intro hx; exact ⟨e ⟨x, hx⟩, by simp⟩
+  rw [hr]; exact hspan
 
 /-- If a local Noetherian ring is not a field and has zero socle, it has a
 nonzero divisor in the maximal ideal outside its square. -/
@@ -36,7 +61,7 @@ theorem exists_regular_minimal_parameter_of_zero_socle
     · rw [jacobson_eq_maximalIdeal ⊥ bot_ne_top]
   have hassoc : ∀ p ∈ associatedPrimes R R, ¬ m ≤ p := by
     intro p hp hm
-    obtain ⟨hprime, a, rfl⟩ := hp
+    obtain ⟨hprime, a, rfl⟩ := (isAssociatedPrime_iff.mp hp)
     have ha : a = 0 := hsocle a (fun b hb => by
       have h := hm hb
       rwa [Submodule.mem_colon_singleton, Submodule.mem_bot, smul_eq_mul] at h)

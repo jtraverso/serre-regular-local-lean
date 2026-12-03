@@ -78,7 +78,8 @@ private theorem projective_of_finite_pd_of_nonzero_socle
     let F := ι →₀ R
     let K := LinearMap.ker g
     let f := K.subtype
-    let S := ShortComplex.mk (ModuleCat.ofHom f) (ModuleCat.ofHom g) (by
+    let S : ShortComplex (ModuleCat.{u} R) := ShortComplex.mk
+      (ModuleCat.ofHom (X := K) (Y := F) f) (ModuleCat.ofHom (X := F) (Y := M) g) (by
       ext a; exact a.2)
     have hS : S.ShortExact := {
       exact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact S).mpr
@@ -90,7 +91,7 @@ private theorem projective_of_finite_pd_of_nonzero_socle
     letI : Module.Finite R K := inferInstance
     haveI : Projective (ModuleCat.of R K) := ih K hK
     haveI : Module.Projective R K := ModuleCat.projective_of_module_projective (ModuleCat.of R K)
-    haveI : Module.Free R K := Module.free_of_flat_of_isLocalRing
+    haveI : Module.Free R K := Module.free_of_flat_of_isLocalRing (R := R) (P := K)
     have hkill (a : K) : z • a = 0 := by
       apply Subtype.ext
       ext i

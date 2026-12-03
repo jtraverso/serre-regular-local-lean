@@ -30,6 +30,10 @@ status:
     of the maximal ideal and Krull dimension. The note describes the proof
     extracted from the E11 development.
 
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
 automation:
   methods:
     - method: "agent"

@@ -8,4 +8,4 @@ Verdict: EDITORIAL_DRAFT_WITH_OPEN_GATES
 
 The author's published English research note *From realizability certificates to the Erdős 81 bound* supplies the LaTeX layout and the section hierarchy. The note uses American English. The editorial review checked statement and abstract agreement, the hypotheses and conclusion, consistent mathematical terms, references, and the preservation of the proof dependencies. The six rendered pages across the three notes were inspected after the final TeX edit.
 
-The portable Lean package still requires its own build and registration checks. The source manifest identifies the extracted files and the authoritative baseline.
+The portable Challenge and Solution build in Lean 4.35.0. The Solution endpoint is included in the local build. Axiom inspection, Palomar preflight, and registration are tracked separately. The source manifest identifies the extracted files and the authoritative baseline.

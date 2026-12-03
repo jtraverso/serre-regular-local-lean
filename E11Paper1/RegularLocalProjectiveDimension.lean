@@ -132,9 +132,9 @@ theorem hasProjectiveDimensionLT_iff_regular_parameter_quotient
         ModuleCat.projective_of_module_projective (ModuleCat.of Q (Q ⊗[R] M))
       obtain ⟨s, hs⟩ := Module.projective_lifting_property
         (g.baseChange Q) (LinearMap.id : Q ⊗[R] M →ₗ[Q] Q ⊗[R] M) hge
-      have hsplit := ((hee.split_tfae hfe hge).out 0 1 rfl rfl).mp ⟨s, hs⟩
+      have hsplit := ((hee.split_tfae hfe hge).out 1 2 rfl rfl).mp ⟨s, hs⟩
       have hsplit' := split_injective_of_parameter_baseChange f hx hsplit
-      obtain ⟨s', hs'⟩ := ((he.split_tfae hf hg).out 1 0 rfl rfl).mp hsplit'
+      obtain ⟨s', hs'⟩ := ((he.split_tfae hf hg).out 2 1 rfl rfl).mp hsplit'
       haveI : Module.Projective R M := Module.Projective.of_split s' g hs'
       exact projective_iff_hasProjectiveDimensionLT_one.mp inferInstance
   | succ n ih =>
@@ -155,78 +155,5 @@ theorem hasProjectiveDimensionLT_iff_regular_parameter_quotient
       letI : Module.Finite R K := inferInstance
       exact (hSQ.hasProjectiveDimensionLT_X₃_iff n inferInstance).trans
         ((ih K (hxF.submodule K x)).trans (hS.hasProjectiveDimensionLT_X₃_iff n inferInstance).symm)
-/-- Every finite module over a Noetherian regular local ring of dimension d
-has projective dimension at most d. -/
-theorem regularLocal_finiteModule_hasProjectiveDimensionLT (d : ℕ) :
-    ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R],
-      (maximalIdeal R).spanFinrank = d → ringKrullDim R = (d : WithBot ℕ∞) →
-      ∀ (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M],
-        HasProjectiveDimensionLT (ModuleCat.of R M) (d + 1) := by
-  induction d with
-  | zero =>
-      intro R _ _ _ hspan _ M _ _ _
-      have hbot : maximalIdeal R = ⊥ :=
-        (Submodule.spanFinrank_eq_zero_iff_eq_bot (IsNoetherian.noetherian _)).mp hspan
-      letI : Field R := (isField_iff_maximalIdeal_eq.mpr hbot).toField
-      exact projective_iff_hasProjectiveDimensionLT_one.mp inferInstance
-  | succ d ih =>
-      intro R _ _ _ hspan hdim M _ _ _
-      have hsq : ¬ maximalIdeal R ≤ maximalIdeal R ^ 2 := by
-        intro hle
-        have hbot : maximalIdeal R = ⊥ := by
-          apply Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) _
-            (IsNoetherian.noetherian _)
-          · rw [Ideal.smul_eq_mul, ← pow_two]; exact hle
-          · rw [jacobson_eq_maximalIdeal ⊥ bot_ne_top]
-        rw [hbot, Submodule.spanFinrank_bot] at hspan
-        omega
-      obtain ⟨x, hx, hx2⟩ := Set.not_subset.mp hsq
-      let Q := R ⧸ Ideal.span {x}
-      letI : Nontrivial Q := Ideal.Quotient.nontrivial_iff.mpr
-        (by rw [Ne, Ideal.span_singleton_eq_top]; exact (mem_maximalIdeal x).mp hx)
-      letI : IsLocalRing Q := .of_surjective' _ Ideal.Quotient.mk_surjective
-      obtain ⟨hxR, hspanQ, hdimQ⟩ := regularLocal_parameter_quotient hspan hdim hx hx2
-      obtain ⟨m, g, hg⟩ := finite_free_presentation (R := R) (M := M)
-      let K := LinearMap.ker g
-      have hxF : IsSMulRegular (Fin m → R) x := by
-        intro a b hab
-        funext i
-        exact hxR (congr_fun hab i)
-      letI : Module.Finite R K := inferInstance
-      have hKQ := ih Q hspanQ hdimQ (Q ⊗[R] K)
-      have hK := (hasProjectiveDimensionLT_iff_regular_parameter_quotient hx hxR d K
-        (hxF.submodule K x)).mp hKQ
-      have hS := moduleShortComplex_shortExact g.exact_subtype_ker_map Subtype.val_injective hg
-      exact (hS.hasProjectiveDimensionLT_X₃_iff d inferInstance).mpr hK
 
-
-/-- The residue field at every prime of a Noetherian regular local ring
-has finite projective dimension over the localization at that prime. -/
-theorem regularLocal_localizedResidue_hasProjectiveDimensionLT
-    {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {d : ℕ}
-    (hspan : (maximalIdeal R).spanFinrank = d) (hdim : ringKrullDim R = (d : WithBot ℕ∞))
-    (p : Ideal R) [p.IsPrime] :
-    HasProjectiveDimensionLT (ModuleCat.of (Localization.AtPrime p)
-      (ResidueField (Localization.AtPrime p))) (d + 1) := by
-  let L := Localization.AtPrime p
-  letI := regularLocal_finiteModule_hasProjectiveDimensionLT d R hspan hdim (R ⧸ p)
-  have hf : (algebraMap R L).Flat :=
-    RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat L p.primeCompl)
-  have hpd := ModuleCat.extendScalars_hasProjectiveDimensionLT (algebraMap R L)
-    hf (ModuleCat.of R (R ⧸ p)) (d + 1)
-  let U := (ModuleCat.restrictScalars (algebraMap R L)).obj (ModuleCat.of L L)
-  letI : IsScalarTower R L U := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
-  let u : U ≃ₗ[L] L := LinearEquiv.refl L L
-  let w : ((ModuleCat.extendScalars (algebraMap R L)).obj (ModuleCat.of R (R ⧸ p)))
-      ≃ₗ[L] L ⊗[R] (R ⧸ p) :=
-    AlgebraTensorModule.congr u (LinearEquiv.refl R (R ⧸ p))
-  letI := hpd
-  haveI : HasProjectiveDimensionLT (ModuleCat.of L (L ⊗[R] (R ⧸ p))) (d + 1) :=
-    hasProjectiveDimensionLT_of_iso w.toModuleIso (d + 1)
-  let e := p.qoutMapEquivTensorQout L
-  have hp : p.map (algebraMap R L) = maximalIdeal L :=
-    IsLocalization.AtPrime.map_eq_maximalIdeal p L
-  let e' : (ResidueField L) ≃ₗ[L] L ⊗[R] (R ⧸ p) :=
-    (Submodule.quotEquivOfEq _ _ hp.symm).trans e
-  exact hasProjectiveDimensionLT_of_iso e'.symm.toModuleIso (d + 1)
 end E11Paper1

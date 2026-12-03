@@ -1,6 +1,6 @@
 module
 
-public import E11Paper1.RegularLocalDomain
+public import Mathlib
 public import Mathlib.RingTheory.Regular.IsSMulRegular
 
 @[expose] public section
@@ -13,60 +13,6 @@ open scoped Pointwise
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 450000
-
-/-- Every element of a minimal system of parameters is regular, and quotienting
-by it reduces both the dimension and the minimal number of generators by one. -/
-theorem regularLocal_parameter_quotient {A : Type*} [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] {n : ℕ} {x : A}
-    (hspan : (maximalIdeal A).spanFinrank = n + 1)
-    (hdim : ringKrullDim A = ((n + 1 : ℕ) : WithBot ℕ∞))
-    (hx : x ∈ maximalIdeal A) (hx2 : x ∉ maximalIdeal A ^ 2) :
-    letI : Nontrivial (A ⧸ Ideal.span {x}) := Ideal.Quotient.nontrivial_iff.mpr
-      (by rw [Ne, Ideal.span_singleton_eq_top]; exact (mem_maximalIdeal x).mp hx)
-    letI : IsLocalRing (A ⧸ Ideal.span {x}) :=
-      .of_surjective' _ Ideal.Quotient.mk_surjective
-    IsSMulRegular A x ∧ (maximalIdeal (A ⧸ Ideal.span {x})).spanFinrank = n ∧
-      ringKrullDim (A ⧸ Ideal.span {x}) = (n : WithBot ℕ∞) := by
-  haveI : Nontrivial (A ⧸ Ideal.span {x}) := Ideal.Quotient.nontrivial_iff.mpr
-    (by rw [Ne, Ideal.span_singleton_eq_top]; exact (mem_maximalIdeal x).mp hx)
-  haveI : IsLocalRing (A ⧸ Ideal.span {x}) := .of_surjective' _ Ideal.Quotient.mk_surjective
-  have hregular : ((maximalIdeal A).spanFinrank : WithBot ℕ∞) = ringKrullDim A := by
-    rw [hspan, hdim]
-  haveI : IsDomain A := isDomain_of_regular_local hregular
-  have hx0 : x ≠ 0 := fun h => hx2 (h ▸ (maximalIdeal A ^ 2).zero_mem)
-  refine ⟨?_, ?_⟩
-  · exact mul_right_injective₀ hx0
-  have hs := quotient_spanFinrank_le_of_notMem_sq hspan hx hx2
-  have hl : ringKrullDim A ≤ ringKrullDim (A ⧸ Ideal.span {x}) + 1 := by
-    have h := ringKrullDim_le_ringKrullDim_quotient_add_card ({x} : Finset A) (by
-      intro y hy
-      simp only [Finset.coe_singleton, Set.mem_singleton_iff] at hy
-      subst y
-      rw [← Ideal.jacobson_bot, jacobson_eq_maximalIdeal ⊥ bot_ne_top]
-      exact hx)
-    rw [Finset.coe_singleton, Finset.card_singleton] at h
-    exact_mod_cast h
-  have hu : ringKrullDim (A ⧸ Ideal.span {x}) ≤
-      ((maximalIdeal (A ⧸ Ideal.span {x})).spanFinrank : WithBot ℕ∞) := by
-    rw [← maximalIdeal_height_eq_ringKrullDim]
-    exact_mod_cast Ideal.height_le_spanFinrank _ (maximalIdeal.isMaximal _).ne_top
-  have hdle : ringKrullDim (A ⧸ Ideal.span {x}) ≤ (n : WithBot ℕ∞) :=
-    hu.trans (by exact_mod_cast hs)
-  have hnonneg := ringKrullDim_nonneg_of_nontrivial (R := A ⧸ Ideal.span {x})
-  obtain ⟨d, hd⟩ : ∃ d : ℕ, ringKrullDim (A ⧸ Ideal.span {x}) = d := by
-    generalize ringKrullDim (A ⧸ Ideal.span {x}) = e at hdle hnonneg
-    induction e using WithBot.recBotCoe with
-    | bot => simp at hnonneg
-    | coe e =>
-      induction e using ENat.recTopCoe with
-      | top =>
-        have htop : (⊤ : ℕ∞) ≤ (n : ℕ∞) := WithBot.coe_le_coe.mp hdle
-        exact (ENat.coe_ne_top n (top_le_iff.mp htop)).elim
-      | coe d => exact ⟨d, rfl⟩
-  rw [hd, hdim] at hl
-  rw [hd] at hu ⊢
-  norm_cast at hl hu ⊢
-  omega
 
 /-- In a finite free presentation this applies to the syzygy inclusion:
 reduction modulo a regular element of the quotient keeps that inclusion injective. -/
