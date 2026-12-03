@@ -1,0 +1,64 @@
+{
+  "revision": "R261",
+  "roots": [
+    "E11Paper1.D2CompletedAllPointRegularity"
+  ],
+  "modules": {
+    "E11Paper1.D2CompletedAllPointRegularity": {
+      "source_sha256": "52918dac2d69b584c91d92c81731bb994e3beec903417811f593a584de4db47a",
+      "modified": true
+    },
+    "E11Paper1.ResidueProjectiveParameter": {
+      "source_sha256": "8ffc1d430cae41373572eeffadbeb10f933ba10b96098f70334a30d8c10094a8",
+      "modified": false
+    },
+    "E11Paper1.RegularLocalProjectiveDimension": {
+      "source_sha256": "7a0d212c5f9578bbc3b661df8ac71f61c8bc56f36919254f51a2fc62243573c6",
+      "modified": false
+    },
+    "E11Paper1.RegularLocalParameter": {
+      "source_sha256": "55213fc0c3b05a101b4194e4a004244b4000813cb3da960fb2693b2b49dd137e",
+      "modified": false
+    },
+    "E11Paper1.RegularLocalDomain": {
+      "source_sha256": "b87ca1d75f45bbc2d47a4ea8c4d95132c429d467f6f0a4c98e9d357a0309a21e",
+      "modified": false
+    },
+    "E11Paper1.SmoothRegularLocal": {
+      "source_sha256": "002422a987aed6de45059feb2b12447810230667df5e020874c0ad66a5f764a9",
+      "modified": false
+    },
+    "E11Paper1.EtaleLocalRegularity": {
+      "source_sha256": "e2f3b324b752b5cd6d17c5b299e50f3d3178842a31335b9a4bdc12a560163696",
+      "modified": false
+    },
+    "E11Paper1.LocalRegularityCriteria": {
+      "source_sha256": "9997ad0eea04737ef845d42e3256bacd8d6075aac5b40e1244dfd2bda1f2a9e9",
+      "modified": false
+    },
+    "E11Paper1.LocalCotangentDimension": {
+      "source_sha256": "795b7ee5bf8f65e696c52236732d89ed4a8935022bb1359e5b1d70e9ae5efde4",
+      "modified": false
+    },
+    "E11Paper1.PolynomialPrimeGeneration": {
+      "source_sha256": "05903a3c7acd678e41f859bd7d623f964ab4c14da56ea028e3c15cfbd52efe01",
+      "modified": false
+    },
+    "E11Paper1.ProjectiveDimensionExactFunctor": {
+      "source_sha256": "40ce6751bf636b4f22760177f41b1df918f4dc2452c4c70eda625327d5907f40",
+      "modified": false
+    },
+    "E11Paper1.RegularLocalParameterLift": {
+      "source_sha256": "161069acd8932346327f24247908273a0ce525725e162b7cd5f3e891e13160f1",
+      "modified": false
+    },
+    "E11Paper1.StrictNormalCrossings": {
+      "source_sha256": "4e4f054486e4252a6ea95ceda9818ed2d574939b600f7d433a9a0c0d5a0cd4c5",
+      "modified": false
+    },
+    "E11Paper1.SmoothQuotientLocalization": {
+      "source_sha256": "dd339626c6618a06395d739b09559f0e46d9a6f48a6166646dfdf9a793ed433a",
+      "modified": false
+    }
+  }
+}

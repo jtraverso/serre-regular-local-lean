@@ -1,0 +1,38 @@
+version: "v0.4"
+
+project:
+  name: "Finite projective dimension of the residue field and regularity"
+  description: >-
+    A Lean formalization of the implication from finite projective dimension
+    of the residue field to regularity of a Noetherian local ring. The proof
+    uses minimal finite free presentations, a socle argument, and a reduction
+    modulo a nonzerodivisor in a minimal generating set of the maximal ideal.
+  authors: ["Juan Pablo Traverso Gianini"]
+  responsible_maintainers: ["Juan Pablo Traverso Gianini"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AC"]
+  msc2020: ["13H05", "13D05", "68V15"]
+
+sources:
+  - title: "The Stacks Project, Regular rings and global dimension"
+    authors: ["The Stacks Project Authors"]
+    id: "https://stacks.math.columbia.edu/tag/00OC"
+    type: "web discussion"
+    location: "Proposition 10.110.5, implication (1) to (3)."
+    relationship: "formalizes"
+
+status:
+  scope: >-
+    The stated implication, using a strict finite bound on projective
+    dimension. The conclusion is equality of the minimal number of generators
+    of the maximal ideal and Krull dimension. The note describes the proof
+    extracted from the E11 development.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 (OpenAI Codex)"]
+      framework: "Codex"
+      tool_setup: "Extracted the proof dependencies and prepared the modern Lean port, note, and Palomar configuration."
