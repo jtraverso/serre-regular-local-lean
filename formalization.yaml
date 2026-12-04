@@ -26,8 +26,7 @@ sources:
 status:
   scope: >-
     The stated implication, using a strict finite bound on projective
-    dimension. The conclusion is equality of the minimal number of generators
-    of the maximal ideal and Krull dimension. The note describes the proof
+    dimension. The conclusion uses Mathlib’s IsRegularLocalRing class. The note describes the proof
     extracted from the E11 development.
 
   sorry_count: 0

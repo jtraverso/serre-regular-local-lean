@@ -15,7 +15,7 @@ The positive bound is stated strictly, so a projective residue field is covered 
 theorem regularLocal_of_residue_pd_lt (n : ℕ) (R : Type u)
     [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     (h : HasProjectiveDimensionLT (ModuleCat.of R (ResidueField R)) (n + 1)) :
-    ((maximalIdeal R).spanFinrank : WithBot ℕ∞) = ringKrullDim R :=
-  E11Paper1.regularLocal_of_residue_hasProjectiveDimensionLT n R h
+    IsRegularLocalRing R :=
+  (isRegularLocalRing_iff R).2 (E11Paper1.regularLocal_of_residue_hasProjectiveDimensionLT n R h)
 
 end SerreRegularLocal

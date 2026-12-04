@@ -7,32 +7,32 @@
     "E11Paper1.D2CompletedAllPointRegularity": {
       "source_sha256": "52918dac2d69b584c91d92c81731bb994e3beec903417811f593a584de4db47a",
       "modified": true,
-      "portable_sha256": "8adb01557ab78605d7cbcb49c58d98942ade6e26e559758ec9937228c2f169eb"
+      "portable_sha256": "5163d837ab7283d2f49c98ca951b7431cb1961c9c6abc8662e1170ce1eddefc5"
     },
     "E11Paper1.ResidueProjectiveParameter": {
       "source_sha256": "8ffc1d430cae41373572eeffadbeb10f933ba10b96098f70334a30d8c10094a8",
       "modified": true,
-      "portable_sha256": "4c3114ab767cd53be3ada70ef3e7ba6ec748e40d1d6cc2a0846efdec0e65d775"
+      "portable_sha256": "7bc1dfef842ffe0df12c39fb2137db946d7dcceb9e91182a0e81797e5c0d1b68"
     },
     "E11Paper1.RegularLocalProjectiveDimension": {
       "source_sha256": "7a0d212c5f9578bbc3b661df8ac71f61c8bc56f36919254f51a2fc62243573c6",
       "modified": true,
-      "portable_sha256": "d5723bda73ed24bbbcf67278fd235cc14e29e8fdd6a4fb1b2badd21ddde68f28"
+      "portable_sha256": "77c088a4a08fc8edadf0976e13de5adba90f147c6b2d48fa329f9e894537a4a8"
     },
     "E11Paper1.RegularLocalParameter": {
       "source_sha256": "55213fc0c3b05a101b4194e4a004244b4000813cb3da960fb2693b2b49dd137e",
       "modified": true,
-      "portable_sha256": "19b088b32a89959fae51b25c627a98857daf309a31516bb8cce501b511c2c16a"
+      "portable_sha256": "c619fe2678047977954d76a7cfc51114d1afae2e2cc063663e264b9fa77e070b"
     },
     "E11Paper1.ProjectiveDimensionExactFunctor": {
       "source_sha256": "40ce6751bf636b4f22760177f41b1df918f4dc2452c4c70eda625327d5907f40",
       "modified": true,
-      "portable_sha256": "e3369b099fb139b021ffbab86d07a8341c8059e1ab1d5ab1475ffb7fe8b4a2ab"
+      "portable_sha256": "a5ab86fb225464b66dbc3dc3423062fdaffaf6f5fe1233ae6db08731cb9a6efd"
     },
     "E11Paper1.RegularLocalParameterLift": {
       "source_sha256": "161069acd8932346327f24247908273a0ce525725e162b7cd5f3e891e13160f1",
       "modified": true,
-      "portable_sha256": "3129f5aaecdadf41248da31bbabd2a086c994514a6dddbec8a3157cd605aa17a"
+      "portable_sha256": "14078cc5cca571b06131b4be558953b88f41f8f00ed1143e86ac3c442eb0c76b"
     }
   },
   "sources_of_inlined_lemmas": {
@@ -44,5 +44,6 @@
       "source_sha256": "4e4f054486e4252a6ea95ceda9818ed2d574939b600f7d433a9a0c0d5a0cd4c5",
       "modified": false
     }
-  }
+  },
+  "hash_convention": "Snapshot source_sha256 for ported modules identifies the original file. For distributed modules use portable_sha256 if present, otherwise source_sha256. Hash the UTF-8 Git blob with LF line endings using SHA-256."
 }

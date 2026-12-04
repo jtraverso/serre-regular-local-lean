@@ -12,3 +12,5 @@ The extracted proof uses Lean 4.35.0. Run lake exe cache get, followed by
 lake build Solution Challenge. The Challenge contains a statement-only hole
 for Comparator. The Solution endpoint is checked during compilation.
 The repository includes the pinned Palomar preflight workflow.
+
+Run lake env lean AxiomAudit.lean after the build to inspect the solution theorem.
