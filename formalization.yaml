@@ -13,7 +13,7 @@ project:
 
 classification:
   arxiv: ["math.AC"]
-  msc2020: ["13H05", "13D05", "68V15"]
+  msc2020: ["13H05", "13D05"]
 
 sources:
   - title: "The Stacks Project, Regular rings and global dimension"
