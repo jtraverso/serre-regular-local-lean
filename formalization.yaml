@@ -23,6 +23,30 @@ sources:
     location: "Proposition 10.110.5, implication (1) to (3)."
     relationship: "formalizes"
 
+related_formalizations:
+  - id: "https://github.com/jtraverso/serre-regular-local-lean/blob/3b6883fc223728e3f149e4555dc43020c785a459/source-map.json"
+    relationship: "adapts"
+    note: >-
+      The proof was extracted and ported from the E11 Paper 1 development,
+      revision R261, rooted at E11Paper1.D2CompletedAllPointRegularity.
+      The original E11 snapshot is private. This public manifest records the
+      original source hashes and portable file hashes for the extracted
+      modules, and this repository contains the complete ported proof.
+  - id: "https://github.com/leanprover-community/mathlib4/pull/29802"
+    relationship: "independent"
+    note: >-
+      Nailin Guan's Mathlib proposal develops the full Auslander–Buchsbaum–Serre
+      criterion and localization consequences. The present proof treats the
+      implication from a finite bound on the projective dimension of the residue
+      field to regularity, using a minimal free presentation and an explicit
+      residue-field retract.
+  - id: "https://github.com/leanprover-community/mathlib4/pull/46021"
+    relationship: "independent"
+    note: >-
+      Nailin Guan's Mathlib proposal proves regularity from finite global
+      dimension. The theorem here uses the finite projective dimension of the
+      residue field of a Noetherian local ring as its hypothesis.
+
 status:
   scope: >-
     The stated implication, using a strict finite bound on projective
